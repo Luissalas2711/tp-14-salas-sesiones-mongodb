@@ -1,0 +1,31 @@
+<h2>Detalle de la Reserva #<%= reserva.id %>
+</h2>
+
+<ul>
+    <li><strong>Estudiante:</strong>
+        <%= reserva.estudiante %>
+    </li>
+    <li><strong>Email:</strong>
+        <%= reserva.email %>
+    </li>
+    <li><strong>Sala:</strong>
+        <%= reserva.sala %>
+    </li>
+    <li><strong>Fecha:</strong>
+        <%= reserva.fecha %>
+    </li>
+    <li><strong>Turno:</strong>
+        <%= reserva.turno %>
+    </li>
+    <li><strong>Cantidad de Personas:</strong>
+        <%= reserva.personas %>
+    </li>
+</ul>
+
+<br>
+<% if (locals.usuario) { %>
+  <a href="/reservas/<%= reserva.id %>/editar">Editar reserva</a>
+  <a href="/reservas/<%= reserva._id %>/estado">Cambiar estado</a>
+  <a href="/reservas/<%= reserva._id %>/eliminar">Eliminar reserva</a>
+<% } %>
+<a href="/reservas">Volver al listado</a>

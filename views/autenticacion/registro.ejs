@@ -1,0 +1,33 @@
+<h2>Registro de usuario</h2>
+
+<% if (locals.mensaje) { %>
+  <p role="status"><%= mensaje %></p>
+<% } %>
+
+<% if (locals.errores && errores.length> 0) { %>
+    <div role="alert" class="alert-errores">
+        <p><strong>Corrige los siguientes errores:</strong></p>
+        <ul>
+            <% errores.forEach((error)=> { %>
+                <li>
+                    <%= error %>
+                </li>
+                <% }) %>
+        </ul>
+    </div>
+    <% } %>
+
+        <form action="/auth/registro" method="POST">
+            <div>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email"
+                    value="<%= locals.valores && valores.email ? valores.email : '' %>" required>
+            </div>
+
+            <div>
+                <label for="clave">Clave:</label>
+                <input type="password" id="clave" name="clave" minlength="12" required>
+            </div>
+
+            <button type="submit">Registrarme</button>
+        </form>
